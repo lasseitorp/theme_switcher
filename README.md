@@ -51,13 +51,21 @@ Configuration › User interface › Theme switcher (`/admin/config/user-interfa
 }
 ```
 
-The module also sets `color-scheme` (see below), so `light-dark()` works without either selector:
+### `color-scheme`
+
+The module doesn't set `color-scheme`: a theme without dark styles would get the browser's dark background behind its dark text. Once your theme has dark styles, declare it, so native controls, scrollbars and `light-dark()` follow the theme in use:
 
 ```css
 :root {
-  --color-text: light-dark(#111, #eee);
+  color-scheme: light;
+}
+
+:root[data-theme-switcher='dark'] {
+  color-scheme: dark;
 }
 ```
+
+`data-theme-switcher` is set in both modes, before the first paint.
 
 ### Tailwind
 
@@ -73,11 +81,10 @@ The `dark` class is set on `<html>` whenever the theme is dark, whether the visi
 | | When |
 | --- | --- |
 | `data-theme-switcher="dark"` or `"light"` | Always: the theme in use. Works in both modes. |
-| `style="color-scheme: dark"` or `"light"` | When the visitor has chosen, so native controls and `light-dark()` follow. |
 | `data-theme="dark"` or `"light"` | CSS mode, when the visitor has chosen. |
 | class `dark` | Tailwind mode, whenever the theme is dark. |
 
-It also adds `<meta name="color-scheme" content="light dark">`. None of this happens in the admin theme.
+None of this happens in the admin theme.
 
 The theme can change after page load without a reload: the visitor clicks, the system setting changes, or another tab makes a choice. Scripts can listen for it:
 

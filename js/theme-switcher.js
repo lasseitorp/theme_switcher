@@ -9,7 +9,6 @@
  *
  * On <html>:
  * - data-theme-switcher: the theme in use, 'dark' or 'light', always.
- * - style.colorScheme: the visitor's choice, so native controls follow it.
  * - CSS mode: data-theme, the visitor's choice only.
  * - Tailwind mode: the `dark` class whenever the theme is dark.
  *
@@ -41,7 +40,6 @@
   const apply = () => {
     const theme = current();
     root.setAttribute('data-theme-switcher', theme);
-    root.style.colorScheme = choice || '';
     if (tailwind) {
       root.classList.toggle('dark', theme === 'dark');
     } else if (choice) {

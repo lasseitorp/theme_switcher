@@ -67,6 +67,10 @@ final class ThemeSwitcherHooks {
    * Adds, outside the admin theme, a script at the top of <head> that applies
    * a stored choice before the first paint, so the wrong theme never flashes,
    * and the library that keeps every switch on the page in step.
+   *
+   * It leaves color-scheme to the theme: declaring dark support for a theme
+   * without dark styles turns the browser's default background dark behind
+   * the theme's dark text.
    */
   #[Hook('page_attachments')]
   public function pageAttachments(array &$attachments): void {
@@ -84,14 +88,6 @@ final class ThemeSwitcherHooks {
     }
 
     $mode = $config->get('mode') === 'tailwind' ? 'tailwind' : 'css';
-    $attachments['#attached']['html_head'][] = [
-      [
-        '#tag' => 'meta',
-        '#attributes' => ['name' => 'color-scheme', 'content' => 'light dark'],
-        '#weight' => -1001,
-      ],
-      'theme_switcher_color_scheme',
-    ];
     $attachments['#attached']['html_head'][] = [
       [
         '#tag' => 'script',
@@ -115,7 +111,7 @@ final class ThemeSwitcherHooks {
   private static function headScript(string $mode): string {
     $args = json_encode([self::STORAGE_KEY, $mode], JSON_HEX_TAG | JSON_THROW_ON_ERROR);
     return <<<JS
-      (function(k,m){var d=document.documentElement,c=null;try{c=localStorage.getItem(k)}catch(e){}if(c!=='dark'&&c!=='light'){c=null}var t=c||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');d.setAttribute('data-theme-switcher',t);if(c){d.style.colorScheme=c}if(m==='tailwind'){d.classList.toggle('dark',t==='dark')}else if(c){d.setAttribute('data-theme',c)}}).apply(null,$args);
+      (function(k,m){var d=document.documentElement,c=null;try{c=localStorage.getItem(k)}catch(e){}if(c!=='dark'&&c!=='light'){c=null}var t=c||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');d.setAttribute('data-theme-switcher',t);if(m==='tailwind'){d.classList.toggle('dark',t==='dark')}else if(c){d.setAttribute('data-theme',c)}}).apply(null,$args);
       JS;
   }
 
