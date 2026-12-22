@@ -118,3 +118,7 @@ To render the switch from a template without the block:
 | `--theme-switcher-knob`, `--theme-switcher-knob-hover`, `--theme-switcher-knob-shadow` | The knob, and the toggle button |
 
 For dark values, use `:root[data-theme-switcher='dark'] .theme-switcher`.
+
+## License
+
+GPL-2.0-or-later. See [LICENSE.txt](LICENSE.txt).
