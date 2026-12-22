@@ -1,0 +1,145 @@
+/**
+ * @file
+ * The theme switch: a well with the sun and the moon, and a knob that lies
+ * over the theme in use (on means dark) and stretches while pressed.
+ *
+ * Themes restyle it through the custom properties below. The dark values
+ * apply while the page is dark, from data-theme-switcher on <html>.
+ */
+
+.theme-switcher {
+  --theme-switcher-cell: 42px;
+  --theme-switcher-pad: 4px;
+  --theme-switcher-height: 44px;
+  --theme-switcher-icon: 18px;
+  --theme-switcher-color: currentcolor;
+  --theme-switcher-focus: currentcolor;
+  --theme-switcher-current: 0;
+
+  position: relative;
+  display: inline-grid;
+  flex: none;
+  grid-auto-columns: var(--theme-switcher-cell);
+  grid-auto-flow: column;
+  align-items: center;
+  width: fit-content;
+  height: var(--theme-switcher-height);
+  margin: 0;
+  padding: var(--theme-switcher-pad);
+  border: none;
+  border-radius: 999px;
+  background: var(--theme-switcher-well);
+  box-shadow: var(--theme-switcher-well-shadow);
+  color: var(--theme-switcher-color);
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Without the script in <head> the switch can't work. */
+:root:not([data-theme-switcher]) .theme-switcher {
+  display: none;
+}
+
+.theme-switcher:focus-visible {
+  outline: 2px solid var(--theme-switcher-focus);
+  outline-offset: 2px;
+}
+
+:root[data-theme-switcher='dark'] .theme-switcher {
+  --theme-switcher-current: 1;
+}
+
+.theme-switcher__icon {
+  position: relative;
+  z-index: 1;
+  justify-self: center;
+  width: var(--theme-switcher-icon);
+  height: var(--theme-switcher-icon);
+  opacity: 0.5;
+  transition: opacity 0.3s ease-in-out;
+}
+
+:root:not([data-theme-switcher='dark']) .theme-switcher__icon--sun,
+:root[data-theme-switcher='dark'] .theme-switcher__icon--moon {
+  opacity: 1;
+}
+
+.theme-switcher__knob {
+  position: absolute;
+  top: var(--theme-switcher-pad);
+  left: var(--theme-switcher-pad);
+  width: var(--theme-switcher-cell);
+  height: calc(100% - 2 * var(--theme-switcher-pad));
+  border-radius: 999px;
+  background: var(--theme-switcher-knob);
+  box-shadow: var(--theme-switcher-knob-shadow);
+  transform: translateX(calc(var(--theme-switcher-current) * var(--theme-switcher-cell)));
+  transition:
+    transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1),
+    width 0.2s ease-in-out,
+    background-color 0.2s ease-in-out;
+}
+
+.theme-switcher:hover .theme-switcher__knob {
+  background: var(--theme-switcher-knob-hover);
+}
+
+/* Pressed: the knob stretches towards the other side. */
+.theme-switcher:active .theme-switcher__knob {
+  width: calc(var(--theme-switcher-cell) + 6px);
+}
+
+:root[data-theme-switcher='dark'] .theme-switcher:active .theme-switcher__knob {
+  transform: translateX(calc(var(--theme-switcher-cell) - 6px));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-switcher__icon,
+  .theme-switcher__knob {
+    transition: none;
+  }
+}
+
+/* Glass: see-through, with a soft shine. */
+.theme-switcher--glass {
+  --theme-switcher-well: rgb(255 255 255 / 38%);
+  --theme-switcher-well-shadow:
+    inset 0 1px 3px rgb(0 0 0 / 14%),
+    inset 0 0 0 1px rgb(255 255 255 / 28%);
+  --theme-switcher-knob: rgb(255 255 255 / 64%);
+  --theme-switcher-knob-hover: rgb(255 255 255 / 86%);
+  --theme-switcher-knob-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 90%),
+    0 2px 8px rgb(0 0 0 / 14%);
+
+  backdrop-filter: blur(12px) saturate(160%);
+}
+
+:root[data-theme-switcher='dark'] .theme-switcher--glass {
+  --theme-switcher-well: rgb(255 255 255 / 6%);
+  --theme-switcher-well-shadow:
+    inset 0 1px 3px rgb(0 0 0 / 16%),
+    inset 0 0 0 1px rgb(255 255 255 / 6%);
+  --theme-switcher-knob: rgb(255 255 255 / 18%);
+  --theme-switcher-knob-hover: rgb(255 255 255 / 28%);
+  --theme-switcher-knob-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 26%),
+    0 2px 8px rgb(0 0 0 / 16%);
+}
+
+/* Flat: solid colors. */
+.theme-switcher--flat {
+  --theme-switcher-well: #e6e6e6;
+  --theme-switcher-well-shadow: none;
+  --theme-switcher-knob: #fff;
+  --theme-switcher-knob-hover: #fff;
+  --theme-switcher-knob-shadow: 0 1px 3px rgb(0 0 0 / 20%);
+}
+
+:root[data-theme-switcher='dark'] .theme-switcher--flat {
+  --theme-switcher-well: #2b2b2b;
+  --theme-switcher-knob: #4a4a4a;
+  --theme-switcher-knob-hover: #575757;
+  --theme-switcher-knob-shadow: 0 1px 3px rgb(0 0 0 / 40%);
+}

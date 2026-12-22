@@ -1,0 +1,9 @@
+{
+    "name": "lasseitorp/theme_switcher",
+    "description": "Provides a block with a light and dark theme switch that follows the visitor's system setting until they choose.",
+    "type": "drupal-custom-module",
+    "license": "GPL-2.0-or-later",
+    "require": {
+        "drupal/core": "^11"
+    }
+}

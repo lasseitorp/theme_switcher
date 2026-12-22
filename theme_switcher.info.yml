@@ -1,0 +1,9 @@
+name: "Theme Switcher"
+type: module
+description: "Provides a block with a light and dark theme switch. Follows the visitor's system setting until they choose."
+core_version_requirement: ^11
+package: Custom
+configure: theme_switcher.settings
+"interface translation project": theme_switcher
+"interface translation server pattern": modules/custom/theme_switcher/translations/%project.%language.po
+version: 1.0.0

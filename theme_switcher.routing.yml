@@ -1,0 +1,7 @@
+theme_switcher.settings:
+  path: '/admin/config/user-interface/theme-switcher'
+  defaults:
+    _form: '\Drupal\theme_switcher\Form\ThemeSwitcherSettingsForm'
+    _title: 'Theme switcher settings'
+  requirements:
+    _permission: 'administer site configuration'

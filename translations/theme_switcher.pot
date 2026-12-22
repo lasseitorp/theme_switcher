@@ -1,0 +1,58 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: theme_switcher\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Theme Switcher"
+msgstr ""
+
+msgid "Provides a block with a light and dark theme switch. Follows the visitor's system setting until they choose."
+msgstr ""
+
+msgid "Theme switcher"
+msgstr ""
+
+msgid "Theme switcher settings"
+msgstr ""
+
+msgid "Choose how the light and dark theme reaches the stylesheets, and the look of the switch."
+msgstr ""
+
+msgid "Dark mode"
+msgstr ""
+
+msgid "Stylesheets"
+msgstr ""
+
+msgid "Until the visitor chooses, the theme follows their system setting."
+msgstr ""
+
+msgid "CSS"
+msgstr ""
+
+msgid "Tailwind"
+msgstr ""
+
+msgid "Sets <code>data-theme=\"dark\"</code> or <code>data-theme=\"light\"</code> on &lt;html&gt; when the visitor has chosen. Without it, use <code>@media (prefers-color-scheme: dark)</code>."
+msgstr ""
+
+msgid "Sets the <code>dark</code> class on &lt;html&gt; whenever the theme is dark, chosen or from the system. The theme needs <code>@custom-variant dark (&amp;:where(.dark, .dark *));</code>."
+msgstr ""
+
+msgid "Look of the switch"
+msgstr ""
+
+msgid "Glass"
+msgstr ""
+
+msgid "Flat"
+msgstr ""
+
+msgid "See-through, with a soft shine. Suits a switch over images."
+msgstr ""
+
+msgid "Solid colors."
+msgstr ""
+

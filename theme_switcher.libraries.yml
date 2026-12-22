@@ -1,0 +1,10 @@
+theme_switcher:
+  css:
+    component:
+      css/theme-switcher.css: {}
+  js:
+    js/theme-switcher.js: {}
+  dependencies:
+    - core/drupal
+    - core/drupalSettings
+    - core/once
