@@ -8,7 +8,7 @@ msgstr ""
 msgid "Theme Switcher"
 msgstr ""
 
-msgid "Provides a block with a light and dark theme switch. Follows the visitor's system setting until they choose."
+msgid "Provides a block with a light and dark theme switch or toggle. Follows the visitor's system setting until they choose."
 msgstr ""
 
 msgid "Theme switcher"
@@ -17,7 +17,7 @@ msgstr ""
 msgid "Theme switcher settings"
 msgstr ""
 
-msgid "Choose how the light and dark theme reaches the stylesheets, and the look of the switch."
+msgid "Choose how the light and dark theme reaches the stylesheets, and the type and look of the control."
 msgstr ""
 
 msgid "Dark mode"
@@ -41,7 +41,22 @@ msgstr ""
 msgid "Sets the <code>dark</code> class on &lt;html&gt; whenever the theme is dark, chosen or from the system. The theme needs <code>@custom-variant dark (&amp;:where(.dark, .dark *));</code>."
 msgstr ""
 
-msgid "Look of the switch"
+msgid "Type"
+msgstr ""
+
+msgid "Switch"
+msgstr ""
+
+msgid "Toggle"
+msgstr ""
+
+msgid "A track with the sun and the moon, and a knob that slides over the theme in use."
+msgstr ""
+
+msgid "A round button with the sun or the moon, for the theme in use. A click changes the icon in place."
+msgstr ""
+
+msgid "Look"
 msgstr ""
 
 msgid "Glass"
@@ -50,7 +65,7 @@ msgstr ""
 msgid "Flat"
 msgstr ""
 
-msgid "See-through, with a soft shine. Suits a switch over images."
+msgid "See-through, with a soft shine. Suits a header over an image."
 msgstr ""
 
 msgid "Solid colors."

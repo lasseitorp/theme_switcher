@@ -10,8 +10,8 @@ msgstr ""
 msgid "Theme Switcher"
 msgstr "Temaväxlare"
 
-msgid "Provides a block with a light and dark theme switch. Follows the visitor's system setting until they choose."
-msgstr "Ger ett block med en knapp för ljust och mörkt tema. Följer besökarens systeminställning tills hen väljer."
+msgid "Provides a block with a light and dark theme switch or toggle. Follows the visitor's system setting until they choose."
+msgstr "Ger ett block med ett reglage eller en knapp för ljust och mörkt tema. Följer besökarens systeminställning tills hen väljer."
 
 msgid "Theme switcher"
 msgstr "Temaväxlare"
@@ -19,8 +19,8 @@ msgstr "Temaväxlare"
 msgid "Theme switcher settings"
 msgstr "Inställningar för temaväxlare"
 
-msgid "Choose how the light and dark theme reaches the stylesheets, and the look of the switch."
-msgstr "Välj hur det ljusa och mörka temat når stilmallarna, och hur knappen ser ut."
+msgid "Choose how the light and dark theme reaches the stylesheets, and the type and look of the control."
+msgstr "Välj hur det ljusa och mörka temat når stilmallarna, och kontrollens typ och utseende."
 
 msgid "Dark mode"
 msgstr "Mörkt läge"
@@ -43,8 +43,23 @@ msgstr "Sätter <code>data-theme=\"dark\"</code> eller <code>data-theme=\"light\
 msgid "Sets the <code>dark</code> class on &lt;html&gt; whenever the theme is dark, chosen or from the system. The theme needs <code>@custom-variant dark (&amp;:where(.dark, .dark *));</code>."
 msgstr "Sätter klassen <code>dark</code> på &lt;html&gt; när temat är mörkt, valt eller från systemet. Temat behöver <code>@custom-variant dark (&amp;:where(.dark, .dark *));</code>."
 
-msgid "Look of the switch"
-msgstr "Knappens utseende"
+msgid "Type"
+msgstr "Typ"
+
+msgid "Switch"
+msgstr "Reglage"
+
+msgid "Toggle"
+msgstr "Knapp"
+
+msgid "A track with the sun and the moon, and a knob that slides over the theme in use."
+msgstr "Ett spår med solen och månen, och en knopp som glider över temat som används."
+
+msgid "A round button with the sun or the moon, for the theme in use. A click changes the icon in place."
+msgstr "En rund knapp med solen eller månen, för temat som används. Ett klick byter ikonen på plats."
+
+msgid "Look"
+msgstr "Utseende"
 
 msgid "Glass"
 msgstr "Glas"
@@ -52,8 +67,8 @@ msgstr "Glas"
 msgid "Flat"
 msgstr "Platt"
 
-msgid "See-through, with a soft shine. Suits a switch over images."
-msgstr "Genomskinlig, med en mjuk glans. Passar en knapp över bilder."
+msgid "See-through, with a soft shine. Suits a header over an image."
+msgstr "Genomskinlig, med en mjuk glans. Passar ett sidhuvud över en bild."
 
 msgid "Solid colors."
 msgstr "Heltäckande färger."

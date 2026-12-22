@@ -49,8 +49,10 @@
     } else {
       root.removeAttribute('data-theme');
     }
+    // A switch is checked when dark, a toggle is pressed.
     document.querySelectorAll('.theme-switcher').forEach((button) => {
-      button.setAttribute('aria-checked', String(theme === 'dark'));
+      const state = button.getAttribute('role') === 'switch' ? 'aria-checked' : 'aria-pressed';
+      button.setAttribute(state, String(theme === 'dark'));
     });
   };
 

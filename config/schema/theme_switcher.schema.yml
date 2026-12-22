@@ -9,9 +9,16 @@ theme_switcher.settings:
         Choice:
           - css
           - tailwind
+    type:
+      type: string
+      label: 'Type of control: switch or toggle'
+      constraints:
+        Choice:
+          - switch
+          - toggle
     style:
       type: string
-      label: 'Look of the switch: glass or flat'
+      label: 'Look of the control: glass or flat'
       constraints:
         Choice:
           - glass

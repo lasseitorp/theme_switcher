@@ -33,6 +33,7 @@ final class ThemeSwitcherHooks {
     return [
       'theme_switcher' => [
         'variables' => [
+          'type' => NULL,
           'style' => NULL,
           'attributes' => [],
         ],
@@ -43,11 +44,15 @@ final class ThemeSwitcherHooks {
   /**
    * Implements hook_preprocess_HOOK() for theme_switcher.
    *
-   * A theme that renders the switch itself gets the configured style.
+   * A theme that renders the switch itself gets the configured type and
+   * style, unless it gives its own.
    */
   #[Hook('preprocess_theme_switcher')]
   public function preprocessThemeSwitcher(array &$variables): void {
     $config = $this->configFactory->get('theme_switcher.settings');
+    if (!in_array($variables['type'], ['switch', 'toggle'], TRUE)) {
+      $variables['type'] = $config->get('type') === 'toggle' ? 'toggle' : 'switch';
+    }
     if (!in_array($variables['style'], ['glass', 'flat'], TRUE)) {
       $variables['style'] = $config->get('style') === 'flat' ? 'flat' : 'glass';
     }

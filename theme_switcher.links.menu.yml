@@ -1,5 +1,5 @@
 theme_switcher.settings:
   title: 'Theme switcher'
-  description: 'Choose how the light and dark theme reaches the stylesheets, and the look of the switch.'
+  description: 'Choose how the light and dark theme reaches the stylesheets, and the type and look of the control.'
   route_name: theme_switcher.settings
   parent: system.admin_config_ui
